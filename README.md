@@ -194,5 +194,11 @@ Names are in `snake_case`, also in Swift. Only the names that Apple needs are di
 
 ## Licenses
 
-- Pearl itself has no license yet. All rights stay with its owner.
-- Ysabeau and Commissioner: SIL Open Font License. Their texts are in [`licenses/`](licenses). The files here are static cuts of the variable fonts, and Ysabeau has lining numbers as its normal ones.
+Pearl has the [MIT license](LICENSE), Copyright (c) 2026 andyqioe.
+
+It contains work of other people, with these licenses:
+
+- [Hash without Sine](https://www.shadertoy.com/view/4djSRW): MIT, Copyright (c) 2014 David Hoskins. The film makes its noise with these functions.
+- Ysabeau and Commissioner: SIL Open Font License. The files here are static cuts of the variable fonts, and Ysabeau has lining numbers as its normal ones.
+
+Their texts are in [`licenses/`](licenses).

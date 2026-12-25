@@ -45,6 +45,7 @@ vertex Pixel cover_target(uint index [[vertex_id]], constant FilmFrame &frame [[
 
 /* ---- noise and color ---- */
 
+/* The three hash functions are from "Hash without Sine" by David Hoskins, MIT license: https://www.shadertoy.com/view/4djSRW */
 static float hash_cell(float2 cell) {
   float3 seed = fract(cell.xyx * 0.1031);
   seed += dot(seed, seed.yzx + 33.33);
@@ -132,7 +133,7 @@ static float3 guard_luma(float3 color, float3 veil, float limit, float is_night)
   return mix(color, veil, saturate(gap / max(room, 1e-4)));
 }
 
-/* Linear light to screen color, with a soft shoulder and a small dither. */
+/* Linear light to screen color, with a soft shoulder and a small dither: interleaved gradient noise (Jorge Jimenez, SIGGRAPH 2014). */
 static float3 encode_screen(float3 color, float2 pixel) {
   float3 soft = color / (1.0 + max(color - 0.85, 0.0) * 0.9);
   float3 low = soft * 12.92;
