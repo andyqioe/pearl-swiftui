@@ -182,7 +182,7 @@ The rainbow colors are calculated. `spectrum.swift` adds the interference of lig
 | `Tests/pearl_tests/` | Tests of the kit. They draw the film and measure its pixels. |
 | `demo/` | The demo app, and tests that use it as a person does. |
 
-GitHub runs all tests on a simulator with iOS 26 after each change of the code.
+GitHub runs all tests on a simulator with iOS 26 after each change of the code. The tests also passed on iOS 27.2 in December 2026.
 
 Names are in `snake_case`, also in Swift. Only the names that Apple needs are different, such as `makeBody`.
 
