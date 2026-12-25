@@ -1,0 +1,33 @@
+# Builds the kit and the demo, runs all tests on an iPhone simulator, and keeps the pictures of the pages.
+name: check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: [docs/**, "*.md"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      PHONE: platform=iOS Simulator,name=iPhone 17 Pro
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the kit
+        run: xcodebuild test -scheme pearl-swiftui -destination "$PHONE"
+      - name: Test the demo
+        run: xcodebuild test -project demo/pearl_demo.xcodeproj -scheme pearl_demo -destination "$PHONE" -resultBundlePath demo.xcresult
+      - name: Collect the pictures
+        if: always()
+        run: xcrun xcresulttool export attachments --path demo.xcresult --output-path pictures
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pictures
+          path: pictures
