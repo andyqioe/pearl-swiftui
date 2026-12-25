@@ -45,6 +45,11 @@ There are two palettes with the same names: one for day, and one for a dark room
 
 ### Interface
 
+<p>
+  <img src="docs/colors_day.webp" alt="The eleven colors of the kit by day, on a card of glass in the demo" width="400">
+  <img src="docs/colors_night.webp" alt="The same eleven names by night, with their values for the night" width="400">
+</p>
+
 Write `Color.pearl(.INK)`, or `.foregroundStyle(.pearl(.INK))`. The color follows day and night by itself.
 
 | Color | Day | Night |
@@ -131,6 +136,7 @@ Each setting of `FilmTune` is 0 to 1. The film moves to a new value with a sprin
 <p>
   <img src="docs/parts_day.webp" alt="The page Parts by day: sliders for the film, buttons and chips" width="264">
   <img src="docs/parts_low.webp" alt="The lower half of the page Parts: controls and type" width="264">
+  <img src="docs/parts_night.webp" alt="The page Parts by night" width="264">
 </p>
 
 | Part | What it is for |
